@@ -1,0 +1,1918 @@
+/* =========================================
+   PIAMONTE CAFÉ - Estilos
+   Pensado primero para celular. Al final, @media ajusta para pantallas grandes
+   ========================================= */
+
+/* ===== COLORES Y LETRAS (cámbialos aquí y cambia toda la página) ===== */
+:root {
+    --cafe: #3b2418;         /* Café oscuro: textos, logo y botones */
+    --cafe-suave: #74533f;
+    --crema: #f6efe4;
+    --crema-oscura: #ece0cd;
+    --verde: #3f5a33; /* Sección Visítanos */
+    --caramelo: #c08a4e;
+    --caramelo-claro: #e6bd85;
+    --caramelo-oscuro: #8a5a2b; /* Caramelo legible sobre crema */
+    --dorado-suave: #f0d3a6; /* Textos pequeños sobre el verde */
+
+    --letra-titulo: 'Fraunces', Georgia, serif;
+    --letra-texto: 'Nunito Sans', system-ui, sans-serif;
+    --letra-logo: 'Dancing Script', cursive; /* Solo para el logo */
+
+    --margen: 1.25rem;
+    --ancho: 40rem;     /* Ancho máximo del contenido (640px) */
+    --alto-encabezado: 4rem;
+
+    /* Curvas de movimiento (las de CSS como 'ease' son muy flojas) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* Para lo que entra */
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* Para lo que se mueve en pantalla */
+}
+
+/* ===== BASE ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--alto-encabezado); /* Al saltar a una sección, no queda tapada por el encabezado */
+}
+
+body {
+    margin: 0;
+    font-family: var(--letra-texto);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--cafe);
+    background: var(--crema);
+    -webkit-tap-highlight-color: transparent; /* Quita el recuadro gris al tocar en celular */
+}
+
+h1, h2, h3 { margin: 0; }
+p { margin: 0 0 1rem; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+.saltar-link {
+    position: absolute;
+    left: -999px;
+    background: var(--cafe);
+    color: var(--crema);
+    padding: 0.5rem 1rem;
+    z-index: 100;
+}
+.saltar-link:focus { left: 1rem; top: 1rem; }
+
+/* Foco visible solo con teclado: oscuro sobre claro, claro sobre oscuro */
+:focus-visible {
+    outline: 3px solid var(--cafe);
+    outline-offset: 3px;
+}
+.visitanos :focus-visible { outline-color: var(--caramelo-claro); } /* Sobre el verde de Visítanos */
+
+::selection { background: var(--caramelo-claro); color: var(--cafe); }
+
+html { scrollbar-color: var(--cafe-suave) var(--crema); }
+
+/* ===== PIEZAS QUE SE REPITEN ===== */
+.seccion {
+    width: min(100% - var(--margen) * 2, var(--ancho));
+    margin-inline: auto;
+    padding: 4rem 0;
+}
+/* menu.html no tiene portada: el encabezado fijo quedaría encima del título */
+.pagina-menu { padding-top: var(--alto-encabezado); }
+
+h2 {
+    font-family: var(--letra-titulo);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-wrap: balance; /* Reparte las palabras entre líneas para que no quede una sola abajo */
+    margin-bottom: 1rem;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.9rem 1.6rem;
+    border-radius: 999px;
+    background: var(--cafe);
+    color: var(--crema);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease;
+}
+.boton:active { transform: scale(0.97); }
+
+/* Hover solo con mouse (en celular se quedaría "pegado" después de tocar) */
+@media (hover: hover) and (pointer: fine) {
+    .boton:hover { background: var(--verde); }
+    .categorias button:hover { background: var(--crema-oscura); }
+    .categorias button[aria-pressed="true"]:hover { background: var(--cafe); }
+    .producto:hover { border-color: var(--cafe-suave); }
+    .nav-enlaces a:hover { border-bottom-color: currentColor; }
+    .datos a:hover { color: var(--dorado-suave); }
+}
+
+/* ===== ENCABEZADO FIJO ===== */
+.encabezado {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    height: var(--alto-encabezado);
+    padding: 0 var(--margen);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--cafe);
+    background: var(--crema); /* Del mismo crema que la portada: se funde con ella */
+    border-bottom: 1px solid transparent;
+    transition: border-color 250ms ease;
+}
+/* Al bajar de la portada aparece una línea fina que lo separa del contenido */
+.encabezado.solido { border-bottom-color: var(--crema-oscura); }
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    text-decoration: none;
+}
+.logo-nombre { font-family: var(--letra-logo); font-weight: 700; font-synthesis: none; font-size: 1.6rem; line-height: 1; }
+.logo-cafe { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; }
+
+/* Cafetera junto al logo (la crea js/main.js): se llena según cuánto llevas de la página */
+.cafetera {
+    align-self: center;   /* El logo alinea por la base de las letras; la cafetera va centrada */
+    width: 1.35rem;
+    height: auto;
+    margin-left: 0.15rem;
+    overflow: visible;
+    /* Escondida arriba de la página: aparece al bajar (clase "bajando") */
+    opacity: 0;
+    transform: translateY(4px) scale(0.85);
+    transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+.encabezado.bajando .cafetera { opacity: 1; transform: none; }
+.cafetera-fondo { fill: #fffaf3; } /* El vidrio vacío */
+.cafetera-vidrio { fill: none; stroke: var(--cafe); stroke-width: 1.6; stroke-linejoin: round; }
+.cafetera-tapa,
+.cafetera-asa { fill: none; stroke: var(--cafe); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cafetera-cafe {
+    fill: #5e3219;
+    transform-box: fill-box;
+    transform-origin: bottom; /* Crece desde el fondo de la jarra, como cuando cae el café */
+    transform: scaleY(0);
+}
+
+.nav-enlaces {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.25rem;
+}
+.nav-enlaces a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-bottom: 2px solid transparent;
+}
+.nav-enlaces a.activo { border-bottom-color: currentColor; }
+
+/* ===== PORTADA ===== */
+.portada {
+    min-height: 100svh; /* svh: alto real de la pantalla del celular */
+    padding: calc(var(--alto-encabezado) + 2rem) var(--margen) 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--crema); /* Crema, como el menú (antes era café oscuro) */
+    color: var(--cafe);
+}
+.portada-lugar {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--caramelo-oscuro); /* El caramelo claro no se lee sobre crema */
+    margin: 0;
+}
+.portada-centro { /* Agrupa logo, frase y lugar para moverlos juntos al hacer scroll */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.portada-logo {
+    width: min(80vw, 22rem);
+    margin: 1.25rem 0 1.5rem;
+}
+.portada-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Texto oculto a la vista pero que leen Google y los lectores de pantalla */
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Piezas del logo (img/logo-piamonte.svg). Las ranuras de los granos son huecos:
+   dejan ver el fondo, como en el logo original (fondo blanco, ranura blanca) */
+/* Sobre fondo crema (portada y menú): granos y letras café oscuro, "café" en caramelo */
+.lo-grano, .lo-nombre { fill: var(--cafe); }
+.lo-cafe { fill: var(--caramelo-oscuro); }
+
+/* ===== ANIMACIÓN DE ENTRADA DEL LOGO =====
+   Orden: 3 granos → se escribe "Piamonte" (con su línea) → "café" → frase → botón
+   js/main.js le pone la clase "logo-listo" a la portada cuando cargan las letras, y ahí arranca todo.
+   (No se llama "lista": esa es la ventana "Mi lista" del menú, y sus estilos rompían la portada) */
+
+/* Mientras cargan las letras, escondemos la portada para que no "salte" */
+.js .portada:not(.logo-listo) .portada-logo,
+.js .portada:not(.logo-listo) .portada-lugar,
+.js .portada:not(.logo-listo) .portada-frase,
+.js .portada:not(.logo-listo) .portada-estado,
+.js .portada:not(.logo-listo) .portada-botones,
+.js .portada:not(.logo-listo) .portada-fotos { opacity: 0; }
+
+.logo-listo .lo-grano {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: caer-grano 600ms var(--ease-out) both;
+}
+.logo-listo .lo-grano-1 { animation-delay: 0.1s; }
+.logo-listo .lo-grano-2 { animation-delay: 0.2s; }
+.logo-listo .lo-grano-3 { animation-delay: 0.3s; }
+
+.logo-listo .logo-pluma { /* El rectángulo se estira y va descubriendo el nombre */
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: escribir 1.2s var(--ease-in-out) 0.45s both;
+}
+
+.logo-listo .lo-cafe { animation: aparecer 500ms var(--ease-out) 1.45s both; }
+.logo-listo .portada-frase { animation: aparecer 500ms var(--ease-out) 1.65s both; }
+.logo-listo .portada-lugar { animation: aparecer 500ms var(--ease-out) 1.73s both; }
+.logo-listo .portada-estado { animation: aparecer 500ms var(--ease-out) 1.81s both; }
+.logo-listo .portada-botones { animation: aparecer 500ms var(--ease-out) 1.89s both; }
+/* Las fotos cierran la entrada: el arco de la finca se descubre de abajo hacia arriba y luego llega la taza */
+.logo-listo .portada-finca { animation: revelar-arco 1s var(--ease-in-out) 1.5s both; }
+.logo-listo .portada-taza { animation: llegar-taza 600ms var(--ease-out) 2.25s both; }
+
+@keyframes revelar-arco {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+@keyframes llegar-taza {
+    from { opacity: 0; transform: translateY(12px) scale(0.7) rotate(-10deg); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes caer-grano {
+    from { opacity: 0; transform: translateY(-24px) scale(0.6); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes escribir {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes desvanecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* El logo pequeño del encabezado solo aparece cuando ya bajaste de la portada */
+.encabezado .logo { opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 200ms; }
+.encabezado.solido .logo { opacity: 1; visibility: visible; }
+.portada-frase {
+    font-family: var(--letra-titulo);
+    font-size: 1.25rem;
+    max-width: 22ch;
+    margin-bottom: 0.6rem;
+    text-wrap: balance;
+}
+/* ----- Aviso de abierto / cerrado (lo llena js/main.js) ----- */
+.portada-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.1rem 0 0;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: #fffaf3;
+    border: 1.5px solid var(--crema-oscura);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+.portada-estado[hidden] { display: none; }
+.estado-punto {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--cafe-suave); /* Cerrado: punto apagado */
+}
+/* Abierto: punto verde con un pulso suave, como una luz encendida */
+.portada-estado.abierto .estado-punto {
+    background: #4f8a3a;
+    box-shadow: 0 0 0 0 rgba(79, 138, 58, 0.5);
+    animation: pulso 2s ease-out infinite;
+}
+@keyframes pulso {
+    to { box-shadow: 0 0 0 0.45rem rgba(79, 138, 58, 0); }
+}
+
+/* ----- Botones: Ver menú (principal) y Cómo llegar (de borde) ----- */
+.portada-botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+}
+.portada-botones .boton { margin-top: 0; display: inline-flex; align-items: center; justify-content: center; }
+/* Celular: uno debajo del otro y del mismo ancho (al lado no caben y quedaban desparejos) */
+@media (max-width: 480px) {
+    .portada-botones { flex-direction: column; align-items: center; }
+    .portada-botones .boton { width: min(100%, 15rem); }
+}
+.boton .icono-final { margin: 0 0 0 0.45em; } /* La flecha va después del texto */
+
+/* ----- Fotos: la finca en arco + la taza en círculo ----- */
+.portada-fotos {
+    position: relative;
+    width: min(74%, 19rem);
+    margin: 2.5rem auto 0;
+}
+.portada-finca {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    /* Arco: arriba un medio círculo (50 % del ancho = 40 % del alto en 4:5), abajo esquinas suaves */
+    border-radius: 50% 50% 1.25rem 1.25rem / 40% 40% 1.25rem 1.25rem;
+    background: var(--crema-oscura);
+}
+.portada-taza {
+    position: absolute;
+    left: -16%;
+    bottom: -7%;
+    width: 44%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--crema); /* Borde del color del fondo: la taza parece "salir" del arco */
+    box-shadow: 0 10px 24px rgba(59, 36, 24, 0.22);
+    background: var(--crema-oscura);
+}
+
+/* ===== MARQUESINA (franja café con mensajes que pasan) ===== */
+.marquesina {
+    --fondo-grano: var(--cafe); /* La ranura del grano (img/iconos.svg) toma el color del fondo */
+    overflow: hidden;
+    background: var(--cafe);
+    color: var(--crema);
+}
+/* La "pista" lleva las dos copias seguidas y se corre la mitad de su ancho, en bucle */
+.marquesina-pista {
+    display: flex;
+    width: max-content;
+    animation: marquesina 38s linear infinite; /* linear: velocidad pareja, sin frenar */
+}
+.marquesina:hover .marquesina-pista { animation-play-state: paused; } /* Se detiene para poder leer */
+.marquesina-grupo {
+    display: flex;
+    flex: none;
+    justify-content: space-around;
+    min-width: 100vw; /* En pantallas muy anchas, cada copia llena la pantalla: no queda un hueco al final */
+    margin: 0;
+    padding: 0.85rem 0;
+    list-style: none;
+}
+.marquesina-grupo li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0 0.9rem;
+    white-space: nowrap; /* Cada mensaje en una sola línea */
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.marquesina-grano { width: 1.1rem; height: 1.1rem; color: var(--caramelo-claro); flex: none; }
+@keyframes marquesina {
+    to { transform: translateX(-50%); } /* -50% = el ancho de una copia */
+}
+
+/* ===== HISTORIA ===== */
+
+/* ----- Proceso: pasos arriba + carrusel de fotos abajo (lo mueve js/main.js) ----- */
+.proceso { margin-top: 2rem; }
+
+.pasos {
+    --avance: 0; /* De 0 (primera foto) a 1 (última): lo cambia main.js al deslizar */
+    position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+/* La línea que une los pasos: ::before es el riel vacío, ::after el café que lo va llenando.
+   Va del centro del primer círculo (10 %) al centro del último (90 %); top = la mitad del círculo */
+.pasos::before,
+.pasos::after {
+    content: '';
+    position: absolute;
+    top: calc(2.75rem / 2 - 1.5px);
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--crema-oscura);
+}
+.pasos::after {
+    background: var(--caramelo);
+    transform-origin: left;
+    transform: scaleX(var(--avance));
+}
+/* Cada paso va por encima de la línea. Hace falta en el <li> (no solo en el círculo):
+   la animación de GSAP le deja un transform al <li>, y eso encierra el z-index del círculo */
+.pasos li { position: relative; z-index: 1; }
+.pasos a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    color: var(--cafe-suave);
+    transition: color 200ms ease;
+}
+.paso-circulo {
+    position: relative;
+    z-index: 1; /* Encima de la línea */
+    display: grid;
+    place-items: center;
+    width: 2.75rem; /* 44 px: cómodo para el dedo */
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 2px solid var(--caramelo);
+    background: var(--crema); /* Tapa la línea por dentro del círculo */
+    color: var(--caramelo-oscuro);
+    transition: background-color 250ms var(--ease-out), border-color 250ms var(--ease-out),
+                color 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+.paso-circulo svg { width: 1.45rem; height: 1.45rem; }
+/* Pasos por los que ya pasaste: caramelo, como la línea */
+.pasos .hecho .paso-circulo { background: var(--caramelo-claro); border-color: var(--caramelo-claro); color: var(--cafe); }
+/* El paso de la foto que estás viendo: café oscuro y un poco más grande */
+.pasos a[aria-current="step"] { color: var(--cafe); }
+.pasos a[aria-current="step"] .paso-circulo {
+    background: var(--cafe);
+    border-color: var(--cafe);
+    color: var(--crema);
+    transform: scale(1.1);
+}
+.pasos a:active .paso-circulo { transform: scale(0.94); }
+
+/* Fila de fotos que se desliza con el dedo (como la galería), una por paso */
+.proceso-fotos {
+    position: relative; /* main.js mide dónde está cada foto desde aquí */
+    list-style: none;
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain; /* Al llegar al final no "jala" la página ni el gesto de atrás */
+    scrollbar-width: none;
+    margin: 1.5rem calc(var(--margen) * -1) 0; /* Llega hasta el borde de la pantalla */
+    padding: 0 var(--margen) 0.5rem;
+    scroll-padding-inline: var(--margen);
+}
+.proceso-fotos::-webkit-scrollbar { display: none; }
+.proceso-fotos li {
+    flex: none;
+    width: 82%; /* Se ve un pedacito de la siguiente: se entiende que hay más */
+    max-width: 22rem;
+    scroll-snap-align: center;
+    transition: opacity 300ms ease;
+}
+/* Con JavaScript, las fotos que no estás viendo quedan más suaves */
+.js .proceso-fotos li:not(.activa) { opacity: 0.5; }
+.proceso-fotos figure { margin: 0; }
+.proceso-fotos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 1.25rem;
+    background: var(--crema-oscura);
+}
+.proceso-fotos figcaption {
+    margin-top: 0.75rem;
+    color: var(--cafe-suave);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.proceso-fotos figcaption strong {
+    display: block;
+    font-family: var(--letra-titulo);
+    font-size: 1.2rem;
+    color: var(--cafe);
+}
+.historia-cierre {
+    margin-top: 1.75rem;
+    font-family: var(--letra-titulo); /* Fraunces no trae cursiva cargada: se destaca con tamaño, no con italic */
+    font-weight: 600;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: var(--cafe-suave);
+}
+
+/* ===== NUESTRO CAFÉ (ficha de cata, como la etiqueta de la bolsa) ===== */
+.seccion.cafe-nuestro { padding-top: 0; } /* Sigue a la historia: sin doble espacio entre las dos */
+.cafe-intro { color: var(--cafe-suave); }
+
+.cafe-ficha {
+    position: relative;
+    overflow: hidden; /* La mancha de taza se recorta en la esquina */
+    margin-top: 1.5rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    border-radius: 1.25rem;
+    background: #fffaf3;
+    border: 1.5px solid var(--crema-oscura);
+    border-top: 6px solid var(--caramelo); /* La franja de color de la etiqueta */
+}
+.cafe-mancha {
+    position: absolute;
+    top: -2.5rem;
+    right: -2.5rem;
+    width: 9rem;
+    height: auto;
+    fill: none;
+    stroke: var(--caramelo);
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.18;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+.cafe-mancha path + path { stroke-width: 1.5; opacity: 0.7; }
+
+.ficha-cabecera {
+    position: relative; /* Por encima de la mancha */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.ficha-cabecera p { margin: 0; }
+.ficha-etiqueta,
+.ficha-taza dt,
+.ficha-datos dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--caramelo-oscuro);
+}
+.ficha-tostion {
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: var(--cafe);
+    color: var(--crema);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Notas de sabor: etiquetas con un punto del color de cada nota */
+.ficha-notas {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+.ficha-notas li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem 0.4rem 0.5rem;
+    border-radius: 999px;
+    background: var(--crema);
+    border: 1.5px solid var(--crema-oscura);
+    font-family: var(--letra-titulo);
+    font-weight: 600;
+    font-size: 1rem;
+}
+.ficha-notas li::before {
+    content: '';
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--nota);
+    box-shadow: inset 0 0 0 1.5px rgba(59, 36, 24, 0.25); /* Borde suave: el chocolate blanco no se pierde en el crema */
+}
+
+/* Cuerpo y acidez: lo más importante de la taza, en grande */
+.ficha-taza {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.25rem 0 0;
+    padding: 1rem 0;
+    border-block: 1px dashed var(--crema-oscura);
+}
+.ficha-taza dd { margin: 0.15rem 0 0; font-family: var(--letra-titulo); font-weight: 600; font-size: 1.1rem; }
+
+/* Datos de origen, en cuadrícula como la etiqueta */
+.ficha-datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1rem;
+    margin: 1rem 0 0;
+}
+.ficha-datos dd { margin: 0.1rem 0 0; font-weight: 700; }
+.ficha-ancho { grid-column: 1 / -1; }
+
+/* Llévalo a casa: precio y botón al pie de la ficha */
+.ficha-llevar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding: 1.1rem 1.25rem;
+    margin-inline: -1.25rem;
+    margin-bottom: -1.25rem;
+    background: var(--crema-oscura);
+}
+.ficha-llevar p { margin: 0; font-size: 0.92rem; color: var(--cafe-suave); }
+.ficha-llevar strong { display: block; font-family: var(--letra-titulo); font-size: 1.15rem; color: var(--cafe); }
+.ficha-llevar .boton { margin-top: 0; }
+.sin-cortar { white-space: nowrap; } /* "500 g $50.000" siempre en la misma línea */
+
+@media (min-width: 769px) {
+    .cafe-ficha { padding: 2rem 2rem 1.5rem; } /* Los datos siguen en 2 columnas: con 3 se parten la altura y el origen */
+    .ficha-llevar { margin-inline: -2rem; margin-bottom: -1.5rem; padding: 1.25rem 2rem; }
+}
+
+/* ===== FRASE (franja café) ===== */
+.cita {
+    background: var(--cafe);
+    color: var(--crema);
+    text-align: center;
+    padding: 4rem var(--margen);
+}
+.cita-granos { width: 3.5rem; height: auto; margin-bottom: 1rem; }
+.cita-granos ellipse { fill: var(--caramelo); }
+.cita-granos path { fill: none; stroke: var(--cafe); stroke-width: 2.5; stroke-linecap: round; }
+.cita blockquote { margin: 0 auto; max-width: 28rem; }
+.cita p {
+    margin: 0;
+    font-family: var(--letra-logo);
+    font-weight: 700;
+    font-synthesis: none;
+    font-size: clamp(2.1rem, 9vw, 3.2rem);
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+/* ===== MENÚ ===== */
+.menu-ayuda { color: var(--cafe-suave); }
+
+/* Cabecera de menu.html: logo grande y centrado, con el título debajo */
+.menu-cabecera { text-align: center; }
+.menu-logo { margin: 0 auto 1.25rem; width: min(70%, 16rem); }
+.menu-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Como en la portada: escondido hasta que cargan las letras y arranca su animación (js/main.js) */
+.js .menu-cabecera:not(.logo-listo) .menu-logo { opacity: 0; }
+
+/* En menu.html las categorías se quedan pegadas bajo el encabezado al bajar:
+   así cambias de categoría sin volver hasta arriba. Fondo crema para que los productos no se vean detrás */
+.pagina-menu .categorias {
+    position: sticky;
+    top: var(--alto-encabezado);
+    z-index: 4;
+    background: var(--crema);
+    padding-block: 0.6rem;
+}
+/* Al cambiar de categoría, la lista arranca justo debajo de la barra pegada (no escondida detrás) */
+.pagina-menu .productos { scroll-margin-top: calc(var(--alto-encabezado) + 4rem); }
+
+/* Botones de categorías: fila que se desliza hacia los lados */
+.categorias {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--margen);
+    scrollbar-width: none; /* Firefox */
+    margin: 1.5rem calc(var(--margen) * -1) 1.25rem; /* Llega hasta el borde de la pantalla */
+    padding: 0.25rem var(--margen);
+}
+.categorias::-webkit-scrollbar { display: none; } /* Chrome y Safari */
+.categorias button {
+    flex: none;
+    scroll-snap-align: start;
+    min-height: 44px;
+    padding: 0 1.2rem;
+    border-radius: 999px;
+    border: 2px solid var(--cafe);
+    background: transparent;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out);
+}
+.categorias button:active { transform: scale(0.96); }
+.categorias button[aria-pressed="true"] {
+    background: var(--cafe);
+    color: var(--crema);
+}
+
+/* ===== VENTANA DE DETALLE (<dialog>): se abre al tocar un producto ===== */
+.detalle {
+    width: min(100% - 2rem, 26rem);
+    max-height: calc(100dvh - 2rem);
+    padding: 0;              /* Sin relleno: así un toque fuera de .detalle-caja cae en el fondo y cierra */
+    border: 0;
+    border-radius: 1.25rem;
+    background: var(--crema);
+    color: var(--cafe);
+    overflow: auto;
+}
+.detalle::backdrop { background: rgba(30, 18, 12, 0.75); } /* El fondo oscuro detrás de la ventana */
+.detalle[open] { animation: detalle-abrir 240ms var(--ease-out); }
+@keyframes detalle-abrir {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+.detalle-caja { position: relative; padding: 1rem; }
+.detalle-foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.9rem;
+    margin-bottom: 1rem;
+    background: var(--crema-oscura);
+}
+.detalle-foto[hidden] { display: none; }
+.detalle-cerrar {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 1;
+    width: 2.75rem;  /* 44 px: tamaño cómodo para el dedo */
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--crema);
+    color: var(--cafe);
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Dentro de la ventana: dibujo a la izquierda, nombre, precio e ingredientes a la derecha */
+.destacado {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    align-items: center;
+    gap: 1rem;
+}
+.destacado-texto { padding-right: 0.5rem; min-width: 0; }
+/* Sin foto, el botón ✕ quedaría encima del título: se va a la esquina y el texto le deja su espacio */
+.detalle-caja:has(.detalle-foto[hidden]) .detalle-cerrar { top: 0.5rem; right: 0.5rem; }
+.detalle-foto[hidden] + .destacado .destacado-texto { padding-right: 3rem; }
+.destacado .unidad { text-transform: none; } /* "250 g" y no "250 G" */
+.destacado h3 {
+    font-family: var(--letra-titulo);
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    line-height: 1.1;
+    /* Nombres con palabras largas ("Limonada envenenada"): se parten con guion en vez de salirse */
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+.destacado-precio { margin: 0.3rem 0 0.4rem; font-size: 0.95rem; }
+.destacado-capas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+    font-size: 0.8rem;
+    color: var(--cafe-suave);
+}
+.destacado-capas li { display: flex; align-items: center; gap: 0.35rem; }
+.destacado-capas span {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    border: 1px solid var(--cafe);
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+/* Cada producto es un cuadro: imagen arriba, nombre y precio abajo */
+.producto {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-radius: 1rem;
+    border: 1.5px solid var(--crema-oscura);
+    background: #fffaf3;
+    text-align: left;
+    font-size: 0.95rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 200ms ease, transform 160ms var(--ease-out);
+}
+.producto-imagen {
+    display: block;
+    background: var(--crema-oscura);
+}
+/* La proporción va en la foto misma: en la caja, una foto vertical la estiraría (aspect-ratio es solo un mínimo) */
+.producto-imagen img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.producto-imagen.sin-foto { aspect-ratio: 1; }
+.producto-imagen.sin-foto { display: grid; place-items: center; padding: 0.9rem 1.4rem 0.6rem; } /* El dibujo, con aire alrededor */
+.producto-info { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem 0.7rem; }
+.producto-mini { flex: none; width: 2.1rem; } /* El dibujo pequeño al lado del nombre (solo si hay foto) */
+.producto-texto { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.producto strong { color: var(--verde); font-size: 0.9rem; font-variant-numeric: tabular-nums; } /* Números del mismo ancho: precios alineados */
+.producto:active { transform: scale(0.97); }
+/* En los cuadros los dibujos van quietos: 20 tazas echando vapor a la vez distraen. Se animan en la ventana */
+.producto .dibujo .vapor path,
+.producto .dibujo .liquido { animation: none; }
+
+/* Subtítulos de la lista (Café negro, Con leche...) */
+.subgrupo {
+    grid-column: 1 / -1;
+    margin: 0.9rem 0 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--caramelo-oscuro);
+}
+.subgrupo:first-child { margin-top: 0; }
+
+.menu-nota {
+    margin: 1.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--cafe-suave);
+}
+.menu-nota strong { color: var(--cafe); }
+
+.domicilio {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    background: var(--cafe);
+    color: var(--crema);
+}
+.domicilio p { margin: 0; font-size: 1.05rem; }
+.domicilio strong { display: block; font-family: var(--letra-titulo); font-size: 1.35rem; margin-bottom: 0.25rem; }
+.domicilio .boton { background: var(--crema); color: var(--cafe); margin-top: 1.1rem; }
+@media (hover: hover) and (pointer: fine) {
+    .domicilio .boton:hover { background: var(--caramelo-claro); }
+}
+
+/* ===== MI LISTA (js/lista.js): el cliente guarda lo que quiere y se lo muestra al barista ===== */
+
+/* El "+" que explica la ayuda bajo el título */
+.menu-ayuda-mas {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5em;
+    height: 1.5em;
+    margin-inline: 0.1em;
+    border-radius: 50%;
+    background: #fffaf3;
+    box-shadow: 0 2px 6px rgba(59, 36, 24, 0.2);
+    color: var(--cafe);
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: 0.05em;
+}
+
+/* Cada cuadro va dentro de una celda: así el "+" puede ir encima de la foto sin estar dentro del botón */
+.producto-celda { position: relative; display: flex; }
+.producto-celda .producto { flex: 1; width: 100%; }
+.producto-agregar {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--crema);
+    color: var(--cafe);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(59, 36, 24, 0.28);
+    transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out);
+}
+.producto-agregar::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; } /* 48 px para el dedo */
+.producto-agregar:active { transform: scale(0.9); }
+/* Ya está en la lista: verde con el número de unidades */
+.producto-agregar.en-lista {
+    background: var(--verde);
+    color: var(--crema);
+    font-family: var(--letra-titulo);
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 3px var(--crema), 0 3px 10px rgba(59, 36, 24, 0.28);
+}
+
+/* Botón "Añadir a mi lista" dentro de la ventana de detalle */
+.detalle-agregar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.1rem;
+    margin-top: 1rem;
+    border: 0;
+    cursor: pointer;
+}
+.detalle-agregar-cuenta { font-weight: 400; font-size: 0.85em; opacity: 0.8; }
+.detalle-agregar-cuenta::before { content: '· '; }
+.detalle-agregar.agregado { background: var(--verde); }
+
+/* Barra flotante de abajo: "Mi lista · 3 · $25.000" */
+.lista-barra {
+    position: fixed;
+    left: 50%;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 30;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3.4rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.5rem 0.55rem 0.5rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--cafe);
+    color: var(--crema);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(30, 18, 12, 0.35), 0 0 0 3px rgba(246, 239, 228, 0.9);
+    animation: barra-entrar 320ms var(--ease-out);
+}
+.lista-barra[hidden] { display: none; } /* display: flex le ganaría a hidden */
+@keyframes barra-entrar {
+    from { opacity: 0; transform: translateX(-50%) translateY(16px); }
+}
+.lista-barra-icono { width: 1.35rem; height: 1.35rem; flex: none; }
+.lista-barra-cantidad {
+    display: grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--caramelo-claro);
+    color: var(--cafe);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+.lista-barra-total {
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(246, 239, 228, 0.14);
+    font-variant-numeric: tabular-nums;
+}
+.lista-barra-total:empty { display: none; }
+.lista-barra-total:empty ~ * { margin-right: 0.5rem; }
+/* Con la barra a la vista, el pie deja espacio para que no tape "Volver arriba" */
+body.con-lista .pie { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+
+/* La ventana de la lista: en celular sube desde abajo; en pantalla grande va centrada */
+.lista {
+    width: 100%;
+    max-width: 100%;
+    max-height: min(92dvh, 48rem);
+    margin: auto auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: var(--crema);
+    color: var(--cafe);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.lista::backdrop { background: rgba(30, 18, 12, 0.75); }
+.lista[open] { animation: lista-subir 300ms var(--ease-out); }
+@keyframes lista-subir {
+    from { transform: translateY(40px); opacity: 0; }
+}
+.lista-caja {
+    position: relative;
+    width: min(100%, 30rem);
+    margin-inline: auto;
+    padding: 1.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+.lista-caja .lista-cerrar { top: 1rem; right: 1rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+
+.lista-cabeza { text-align: center; padding-inline: 2.75rem; }
+.lista-marca {
+    margin: 0;
+    font-family: var(--letra-logo);
+    font-weight: 700;
+    font-size: 1.45rem;
+    line-height: 1;
+    color: var(--caramelo-oscuro);
+}
+.lista-cabeza h3 {
+    font-family: var(--letra-titulo);
+    font-weight: 800;
+    font-size: 1.9rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+.lista-ayuda { margin: 0.35rem 0 1.1rem; font-size: 0.9rem; color: var(--cafe-suave); text-wrap: balance; }
+
+/* El papelito (como la comanda de la barra), con borde de ticket abajo */
+.lista-papel {
+    position: relative;
+    margin-bottom: 12px;
+    padding: 0.25rem 1rem 1rem;
+    border-radius: 1rem 1rem 0 0;
+    background: #fffaf3;
+    box-shadow: 0 10px 24px rgba(59, 36, 24, 0.07);
+}
+.lista-papel::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 10px;
+    background: radial-gradient(circle at 50% 100%, transparent 5px, #fffaf3 5.5px) 0 0 / 14px 10px repeat-x;
+}
+.lista-filas { list-style: none; margin: 0; padding: 0; }
+.lista-fila {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 0;
+    border-bottom: 1.5px dashed var(--crema-oscura);
+}
+.lista-cantidad-grande { display: none; } /* Solo en "Mostrar al barista" */
+.lista-mini {
+    display: block;
+    width: 3.25rem;
+    aspect-ratio: 1;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--crema-oscura);
+}
+.lista-mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lista-mini.sin-foto { display: grid; place-items: center; padding: 0.3rem; }
+.lista-mini .dibujo .vapor path,
+.lista-mini .dibujo .liquido { animation: none; }
+.lista-texto { min-width: 0; }
+.lista-nombre { display: block; font-weight: 700; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
+.lista-precio { display: block; margin-top: 0.1rem; font-size: 0.85rem; color: var(--verde); font-variant-numeric: tabular-nums; }
+
+/* − 2 + */
+.lista-precio small { font-size: 0.8em; color: var(--cafe-suave); white-space: nowrap; }
+
+/* − 2 + */
+.lista-control {
+    display: flex;
+    align-items: center;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: var(--crema);
+}
+.lista-control button {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 200ms ease, transform 160ms var(--ease-out);
+}
+.lista-control button:active { transform: scale(0.88); }
+.lista-control button:disabled { opacity: 0.35; cursor: default; }
+.lista-control svg { width: 1.1rem; height: 1.1rem; }
+.lista-control .lista-mas { background: var(--cafe); color: var(--crema); }
+.lista-numero { min-width: 1.6rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.lista-suma {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    font-weight: 700;
+}
+.lista-suma strong { font-family: var(--letra-titulo); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.lista-total-nota { margin: 0.2rem 0 0; font-size: 0.8rem; text-align: right; color: var(--cafe-suave); }
+.lista-vacia-texto { display: none; margin: 0; padding: 1.75rem 0.5rem 1rem; text-align: center; color: var(--cafe-suave); }
+
+.lista-acciones { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; margin-top: 1.25rem; }
+.lista-acciones .lista-barista { width: 100%; min-height: 3.2rem; margin-top: 0; border: 0; font-size: 1.05rem; cursor: pointer; }
+/* Botón de WhatsApp (domicilios): con borde, para que "Mostrar al barista" siga siendo el principal */
+.lista-acciones .lista-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 3.2rem;
+    margin: 0.5rem 0 0.25rem;
+}
+.lista-seguir,
+.lista-vaciar {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 0;
+    background: none;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+}
+.lista-vaciar { font-weight: 400; font-size: 0.9rem; color: #9b3b2a; }
+
+/* Lista vacía (borraste todo): solo el mensaje y "Seguir viendo el menú" */
+.lista.vacia .lista-vacia-texto { display: block; }
+.lista.vacia .lista-suma,
+.lista.vacia .lista-total-nota,
+.lista.vacia .lista-barista,
+.lista.vacia .lista-whatsapp,
+.lista.vacia .lista-vaciar { display: none; }
+
+/* "Mostrar al barista": letra grande, sin fotos ni botones, para leerla de un vistazo */
+.lista.modo-barista .lista-mini,
+.lista.modo-barista .lista-control,
+.lista.modo-barista .lista-precio,
+.lista.modo-barista .lista-seguir,
+.lista.modo-barista .lista-whatsapp,
+.lista.modo-barista .lista-vaciar { display: none; }
+.lista.modo-barista .lista-papel { padding: 0.5rem 1.25rem 1.25rem; }
+.lista.modo-barista .lista-fila { grid-template-columns: auto 1fr; gap: 0.9rem; padding: 1rem 0; align-items: baseline; }
+.lista.modo-barista .lista-cantidad-grande {
+    display: block;
+    min-width: 2.6ch;
+    font-family: var(--letra-titulo);
+    font-weight: 800;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--caramelo-oscuro);
+    font-variant-numeric: tabular-nums;
+}
+.lista.modo-barista .lista-nombre {
+    font-family: var(--letra-titulo);
+    font-weight: 800;
+    font-size: clamp(1.3rem, 6vw, 1.7rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+.lista.modo-barista .lista-suma strong { font-size: 2rem; }
+.lista.modo-barista .lista-barista { background: transparent; color: var(--cafe); box-shadow: inset 0 0 0 2px var(--cafe); }
+.lista.modo-barista .lista-cabeza h3 { font-size: 2.2rem; }
+
+@media (min-width: 600px) {
+    .lista { width: min(100% - 2rem, 30rem); margin: auto; border-radius: 1.5rem; }
+    .lista[open] { animation: detalle-abrir 240ms var(--ease-out); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .producto-agregar:hover { background: var(--caramelo-claro); }
+    .producto-agregar.en-lista:hover { background: var(--cafe); }
+    .lista-barra:hover { background: var(--verde); }
+    .lista-control button:hover { background: var(--crema-oscura); }
+    .lista-control .lista-mas:hover { background: var(--verde); }
+    .lista.modo-barista .lista-barista:hover { background: var(--crema-oscura); }
+    .lista-seguir:hover,
+    .lista-vaciar:hover { text-decoration-thickness: 2.5px; }
+}
+
+/* ===== DIBUJOS (taza, vaso, platos) ===== */
+.dibujo { width: 100%; height: auto; display: block; overflow: visible; }
+.dibujo .ceramica { fill: none; stroke: var(--cafe); stroke-width: 4; }
+.dibujo .borde { stroke: var(--cafe); stroke-width: 5; stroke-linecap: round; }
+.dibujo .oreja { fill: none; stroke: var(--cafe); stroke-width: 8; stroke-linecap: round; }
+.dibujo .plato { fill: #fffaf3; stroke: var(--cafe); stroke-width: 3; }
+.dibujo .cristal { fill: rgba(255, 255, 255, 0.12); stroke: var(--cafe); stroke-width: 3; stroke-linejoin: round; }
+.dibujo .hielo { fill: rgba(255, 255, 255, 0.55); stroke: rgba(255, 255, 255, 0.9); stroke-width: 1.5; }
+.dibujo .tallo { stroke: var(--cafe); stroke-width: 4; stroke-linecap: round; } /* Pie de las copas */
+.dibujo .pitillo { stroke: var(--verde); stroke-width: 6; stroke-linecap: round; }
+.dibujo .contorno { stroke: var(--cafe); stroke-width: 3; stroke-linejoin: round; fill-opacity: 1; }
+.dibujo path.contorno:not([fill]) { fill: none; }
+
+.dibujo .vapor path {
+    fill: none;
+    stroke: var(--caramelo);
+    stroke-width: 3;
+    stroke-linecap: round;
+    animation: vapor 2.4s ease-in-out infinite;
+}
+.dibujo .vapor path:nth-child(2) { animation-delay: 0.4s; }
+.dibujo .vapor path:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes vapor {
+    0% { opacity: 0; transform: translateY(6px); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-6px); }
+}
+
+/* La bebida se "llena" desde abajo cada vez que eliges una */
+.dibujo .liquido {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: llenar 450ms var(--ease-out); /* Corto: se tocan muchas bebidas seguidas */
+}
+
+@keyframes llenar {
+    from { transform: scaleY(0.05); } /* Casi vacía, no desde la nada */
+    to { transform: scaleY(1); }
+}
+
+/* ===== GALERÍA ===== */
+.galeria-intro { color: var(--cafe-suave); }
+
+/* Fila que se desliza con el dedo */
+.galeria-fila {
+    list-style: none;
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* Cada foto se "acomoda" al soltar el dedo */
+    scrollbar-width: none;
+    margin: 1.5rem calc(var(--margen) * -1) 0;
+    padding: 0 var(--margen) 0.5rem;
+    scroll-padding-inline: var(--margen);
+}
+.galeria-fila::-webkit-scrollbar { display: none; }
+.galeria-fila li {
+    flex: none;
+    width: 78%; /* Se ve un pedacito de la siguiente: así se entiende que hay más */
+    max-width: 22rem;
+    scroll-snap-align: start;
+}
+.galeria-fila figure { margin: 0; }
+.galeria-fila img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 1.25rem;
+    background: var(--crema-oscura);
+}
+.galeria-fila figcaption {
+    margin-top: 0.6rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* En computador: cuadrícula en vez de fila deslizable */
+@media (min-width: 769px) {
+    .seccion.galeria { width: min(100% - var(--margen) * 2, 64rem); }
+    .galeria-intro { display: none; }
+    .galeria-fila {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow: visible;
+        margin: 2rem 0 0;
+        padding: 0;
+        gap: 1.25rem;
+    }
+    .galeria-fila li { width: calc(25% - 0.95rem); max-width: none; }}
+
+/* ===== RESEÑAS (de Google Maps) ===== */
+.resenas-nota { display: flex; align-items: center; color: var(--cafe-suave); }
+.resenas-nota .icono { color: var(--caramelo); }
+.resenas-nota strong { color: var(--cafe); margin-right: 0.3em; }
+.resenas-lista {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    gap: 0.9rem;
+}
+.resenas-lista figure {
+    margin: 0;
+    padding: 1.25rem 1.25rem 1.1rem;
+    border-radius: 1.25rem;
+    background: #fffaf3;
+    border: 1.5px solid var(--crema-oscura);
+}
+.resenas-lista blockquote { margin: 0; }
+.resenas-lista blockquote p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+.resenas-lista figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.estrellas { display: inline-flex; gap: 0.1rem; color: var(--caramelo); }
+.estrellas svg { width: 0.95rem; height: 0.95rem; }
+
+/* Botón de borde (secundario): para acciones que llevan a otro sitio */
+.boton.boton-borde { background: transparent; color: var(--cafe); box-shadow: inset 0 0 0 2px var(--cafe); }
+@media (hover: hover) and (pointer: fine) {
+    .boton.boton-borde:hover { background: var(--crema-oscura); }
+}
+
+@media (min-width: 769px) {
+    .resenas-lista { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== INSTAGRAM: se ve como el perfil (foto, nombre, botón Seguir y cuadrícula) ===== */
+.ig-perfil {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+.ig-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0; /* Deja que el texto se encoja en pantallas angostas */
+    text-decoration: none;
+}
+/* Foto de perfil: anillo de caramelo a café (como el de las historias), separado del logo por un borde crema */
+.ig-avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(from 200deg, var(--caramelo-claro), var(--caramelo), var(--cafe), var(--caramelo-claro));
+}
+.ig-avatar svg {
+    width: 100%;
+    height: 100%;
+    padding: 0.55rem 0.4rem;
+    border-radius: 50%;
+    border: 3px solid var(--crema);
+    background: #fffaf3;
+    overflow: visible;
+}
+.ig-datos { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.ig-datos strong { font-size: 1.05rem; }
+.ig-datos span { font-size: 0.88rem; color: var(--cafe-suave); }
+.ig-seguir { flex: none; margin-top: 0; padding: 0.7rem 1.2rem; }
+
+.instagram-fotos {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Como el perfil de Instagram: 3 por fila */
+    gap: 0.3rem;
+}
+.instagram-fotos[hidden] { display: none; }
+.instagram-fotos a {
+    position: relative;
+    display: block;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+.instagram-fotos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--crema-oscura);
+    transition: transform 400ms var(--ease-out);
+}
+/* Velo café con el ícono de Instagram: aparece al pasar el mouse (en celular no hace falta: se toca y ya) */
+.instagram-fotos a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(59, 36, 24, 0.45);
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+.ig-icono {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 1.9rem;
+    height: 1.9rem;
+    color: var(--crema);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+    transition: opacity 250ms ease, transform 250ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .instagram-fotos a:hover img { transform: scale(1.06); }
+    .instagram-fotos a:hover::after,
+    .instagram-fotos a:hover .ig-icono { opacity: 1; }
+    .instagram-fotos a:hover .ig-icono { transform: translate(-50%, -50%) scale(1); }
+}
+.instagram-fotos a:focus-visible::after,
+.instagram-fotos a:focus-visible .ig-icono { opacity: 1; } /* Con teclado también se ve */
+
+/* Computador: más ancha y las 6 fotos en una sola franja */
+@media (min-width: 769px) {
+    .seccion.instagram { width: min(100% - var(--margen) * 2, 64rem); }
+    .ig-perfil { justify-content: flex-start; gap: 2rem; }
+    .instagram-fotos { grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin-top: 1.5rem; }
+    .instagram-fotos a { border-radius: 0.8rem; }
+}
+
+/* ===== EXPERIENCIAS ===== */
+.lista-experiencias {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+}
+/* Celular: imagen pequeña a la izquierda y texto a la derecha (lista compacta) */
+.lista-experiencias li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--crema-oscura);
+}
+.experiencia-foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+/* Mientras no hay foto: dibujo de línea con la etiqueta "Foto pronto".
+   Borde punteado: se nota que es un espacio por llenar, no la foto final */
+.foto-pendiente {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: var(--crema-oscura);
+    border: 1.5px dashed rgba(59, 36, 24, 0.25);
+    color: var(--cafe-suave);
+}
+.foto-pendiente svg { width: 78%; height: auto; aspect-ratio: 4 / 3; }
+.foto-pendiente span {
+    position: absolute;
+    left: 0.4rem;
+    bottom: 0.4rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--crema);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--cafe-suave);
+}
+.lista-experiencias h3 {
+    font-family: var(--letra-titulo);
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+}
+.lista-experiencias p { margin: 0; color: var(--cafe-suave); }
+
+/* Computador: 4 tarjetas en fila, imagen arriba */
+@media (min-width: 769px) {
+    .seccion.experiencias { width: min(100% - var(--margen) * 2, 64rem); }
+    .lista-experiencias { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    /* align-content: start → todo arriba, aunque la tarjeta se estire para igualar a la más alta */
+    .lista-experiencias li { grid-template-columns: 1fr; align-content: start; gap: 0.9rem; padding: 0; border-top: 0; }
+    .experiencia-foto { aspect-ratio: 4 / 3; }
+    .foto-pendiente svg { width: 62%; }
+    .foto-pendiente span { font-size: 0.72rem; left: 0.6rem; bottom: 0.6rem; }
+}
+
+/* ===== VISÍTANOS + PIE ===== */
+.visitanos {
+    background: var(--verde);
+    color: var(--crema);
+}
+.visitanos-contenido {
+    width: min(100% - var(--margen) * 2, var(--ancho));
+    margin-inline: auto;
+    padding: 4rem 0 3rem;
+}
+
+.foto-fachada {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 2rem;
+    border-radius: 1.25rem;
+    background: var(--cafe-suave); /* Color de fondo mientras carga */
+}
+
+.datos { margin: 2rem 0 0; }
+.datos div + div { margin-top: 1.75rem; }
+.datos dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dorado-suave);
+    margin-bottom: 0.35rem;
+}
+.datos dd { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.datos .dato-suave { opacity: 0.75; }
+.datos a {
+    display: inline-block;
+    padding: 0.2rem 0;
+    font-weight: 700;
+    text-underline-offset: 4px;
+}
+
+.pie {
+    width: min(100% - var(--margen) * 2, var(--ancho));
+    margin-inline: auto;
+    padding: 1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom)); /* Respeta la barra del iPhone */
+    border-top: 1px solid rgba(246, 239, 228, 0.25);
+    /* Tres franjas: Piamonte y redes / aviso de privacidad / firma, equipo y volver arriba */
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+.pie p { margin: 0; opacity: 0.8; }
+.pie-marca { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.pie .pie-nombre { opacity: 1; font-weight: 700; }
+
+/* Franja final: separada por una línea fina */
+.pie-firma {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(246, 239, 228, 0.15);
+}
+/* Firma del desarrollador: "Hecho por [iguana] Esteban Muñoz", en una píldora suave */
+.pie-autor {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    margin-right: auto; /* Empuja "Equipo Piamonte" y "Volver arriba" a la derecha */
+    padding: 0 0.9rem 0 0.75rem;
+    border-radius: 999px;
+    background: rgba(246, 239, 228, 0.08);
+    text-decoration: none;
+    transition: background-color 200ms ease;
+}
+.pie-autor > span:not(.pie-insignia) { opacity: 0.75; } /* "Hecho por" más suave; la iguana, con todo su color */
+/* Insignia de la iguana: círculo oscuro (#0A0A12, el fondo de estebandev.online) para que sus colores resalten */
+.pie-insignia {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #0A0A12;
+    box-shadow: 0 0 0 2px rgba(180, 255, 0, 0.35); /* Aro lima suave */
+    transition: transform 250ms var(--ease-out), box-shadow 250ms ease;
+}
+.pie-iguana {
+    width: 2.15rem;
+    height: auto;
+    margin-left: 0.1rem; /* La cabeza mira a la izquierda: se centra mejor corrida un poquito */
+    overflow: visible;
+}
+/* Parpadea cada 5 segundos (igual que en el portafolio) */
+.pie-iguana-parpado {
+    transform-box: fill-box;
+    transform-origin: top;
+    transform: scaleY(0);
+    animation: iguana-parpadeo 5s infinite;
+}
+@keyframes iguana-parpadeo {
+    0%, 92%, 100% { transform: scaleY(0); }
+    96% { transform: scaleY(1); }
+}
+.pie-volver { display: inline-flex; align-items: center; min-height: 44px; }
+@media (hover: hover) and (pointer: fine) {
+    .pie-autor:hover { background: rgba(246, 239, 228, 0.16); }
+    .pie-autor:hover .pie-insignia { transform: rotate(-10deg) scale(1.1); box-shadow: 0 0 0 2px #B4FF00; } /* La iguana levanta la cabeza */
+}
+
+/* Íconos (img/iconos.svg): miden lo mismo que la letra (1em) y toman su color (currentColor) */
+.icono {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em; /* Los baja un poquito para alinearlos con las letras */
+    margin-right: 0.4em;
+}
+.datos dt .icono { width: 1.35em; height: 1.35em; vertical-align: -0.35em; }
+.boton .icono { width: 1.3em; height: 1.3em; margin-right: 0.5em; }
+
+/* Íconos de redes en el pie: solo ícono, con área cómoda para el dedo (44 px) */
+.pie .pie-redes { display: flex; gap: 0.25rem; opacity: 1; }
+.pie-redes a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: inherit;
+    transition: background-color 200ms ease;
+}
+.pie-redes .icono { width: 1.4rem; height: 1.4rem; margin: 0; vertical-align: 0; }
+@media (hover: hover) and (pointer: fine) {
+    .pie-redes a:hover { background: rgba(246, 239, 228, 0.15); }
+}
+
+/* Aviso de privacidad (se despliega al tocarlo) */
+.privacidad { margin-top: 0.25rem; }
+.privacidad summary {
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+}
+.privacidad p { max-width: 60ch; margin-top: 0.6rem; line-height: 1.55; }
+
+/* ===== PANTALLAS GRANDES (tablet y computador) ===== */
+@media (min-width: 769px) {
+    :root { --margen: 2.5rem; }
+    .seccion { padding: 6rem 0; }
+    .productos { grid-template-columns: repeat(3, 1fr); }
+    .nav-enlaces { gap: 2rem; }
+}
+
+/* ===== PORTADA EN PANTALLA ANCHA: logo y textos a la izquierda, fotos a la derecha ===== */
+@media (min-width: 900px) {
+    .portada {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        column-gap: 3rem;
+        /* El contenido no pasa de ~70rem aunque la pantalla sea enorme */
+        padding-inline: max(var(--margen), (100% - 70rem) / 2);
+    }
+    .portada-fotos { width: min(100%, 24rem); margin: 0 auto; }
+    .portada-taza { left: -20%; }
+}
+
+/* ===== MENÚ EN PANTALLA ANCHA: más espacio para la cuadrícula ===== */
+@media (min-width: 960px) {
+    .seccion.menu { width: min(100% - var(--margen) * 2, 64rem); }
+    .productos { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    /* Las categorías bajan a otra línea en vez de cortarse (aquí no hace falta deslizar) */
+    .seccion.menu .categorias { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
+}
+
+/* Menos movimiento NO es cero: se quita lo que se desplaza, quedan los fundidos */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; } /* Las transiciones cortas se quedan */
+    .logo-listo .portada-logo,
+    .logo-listo .menu-logo,
+    .logo-listo .portada-frase,
+    .logo-listo .portada-lugar,
+    .logo-listo .portada-estado,
+    .logo-listo .portada-botones,
+    .logo-listo .portada-fotos { animation: desvanecer 400ms ease both !important; }
+    .dibujo { animation: desvanecer 200ms ease !important; }
+    .marquesina-pista { width: auto; }
+    .marquesina-grupo { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: center; row-gap: 0.4rem; } /* flex: 1 = se ajusta al ancho de la pantalla */
+    .marquesina-grupo[aria-hidden="true"] { display: none; }
+}
+
+/* ===== TARJETA DE SELLOS: bloque de la portada (lleva a fidelidad.html) ===== */
+.sellos-promo { padding-top: 0; }
+.sellos-promo-caja {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.75rem 1.5rem;
+    border-radius: 1.4rem;
+    background: var(--cafe);
+    color: var(--crema);
+}
+.sellos-promo-tarjeta {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    max-width: 16rem;
+}
+.sellos-promo-tarjeta li {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px dashed rgb(246 239 228 / 0.35);
+}
+.sellos-promo-tarjeta li.lleno {
+    border: 0;
+    background: var(--caramelo-claro);
+    color: var(--cafe);
+    --fondo-grano: var(--caramelo-claro); /* Ranura del grano del color del sello */
+}
+.sellos-promo-tarjeta li.premio { border-color: var(--caramelo-claro); color: var(--caramelo-claro); }
+.sellos-promo-tarjeta svg { width: 60%; height: 60%; }
+.sellos-promo-tarjeta li.lleno:nth-child(odd) svg { transform: rotate(-12deg); }
+
+.sellos-promo-antetitulo {
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--caramelo-claro);
+}
+.sellos-promo h2 { font-size: clamp(1.6rem, 6.5vw, 2.1rem); }
+.sellos-promo-texto p:not(.sellos-promo-antetitulo) { margin: 0; color: var(--crema-oscura); }
+.sellos-promo .boton { background: var(--caramelo-claro); color: var(--cafe); }
+
+@media (min-width: 769px) {
+    .sellos-promo-caja { grid-template-columns: 15rem 1fr; align-items: center; gap: 2.5rem; padding: 2.25rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+    .sellos-promo .boton:hover { background: var(--crema); }
+}
+
+/* Entrada al panel del barista en el pie: discreta, pero cómoda de tocar */
+.pie-equipo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    opacity: 0.55;
+    text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+    .pie-equipo:hover { opacity: 1; text-decoration: underline; }
+}
+
+/* Menú con 3 enlaces (Menú, Visítanos, Mi tarjeta): los textos nunca se parten en dos líneas.
+   En celulares pequeños no caben junto al logo completo: se esconde la palabra "café" del logo pequeño */
+.nav-enlaces a { white-space: nowrap; }
+@media (max-width: 400px) {
+    .encabezado .logo-cafe { display: none; }
+    .nav-enlaces { gap: 1rem; }
+}
+
+/* =========================================
+   MENSAJE DEL DÍA (marquesina verde, js/mensaje-del-dia.js)
+   Portada, menú y Mi tarjeta. Usa la marquesina de avisos con otro color y otra letra
+   ========================================= */
+.marquesina-dia {
+    --fondo-grano: var(--verde); /* La ranura del grano, del color de la franja */
+    background: var(--verde);
+}
+.marquesina-dia .marquesina-pista { animation-duration: 45s; } /* Más lenta: es una frase para leer */
+.marquesina-dia .marquesina-grupo { padding: 0.75rem 0; }
+.marquesina-dia .marquesina-grupo li {
+    gap: 0.75rem;
+    padding: 0 2.5rem 0 0.9rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.mensaje-etiqueta {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dorado-suave);
+}
+.mensaje-texto {
+    font-family: var(--letra-titulo);
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+/* =========================================
+   GRANOS QUE FLOTAN (js/granos.js): detrás del contenido de <main class="con-granos">
+   Suben y giran con el scroll. Nunca tapan textos ni botones
+   ========================================= */
+.con-granos {
+    position: relative;
+    overflow-x: clip; /* Los granos que se asoman por el borde no crean scroll hacia el lado */
+}
+/* El contenido va encima de los granos. (Al <dialog> del menú no se le toca la posición) */
+.con-granos > section,
+.con-granos > .marquesina {
+    position: relative;
+    z-index: 1;
+}
+.granos-fondo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+.grano-flota {
+    position: absolute;
+    left: calc(var(--x) * 1%); /* --x lo pone js/granos.js */
+    color: var(--caramelo);
+    opacity: 0.6;
+    --fondo-grano: var(--crema); /* La ranura, del color de la página */
+    will-change: transform;
+}
+.grano-flota svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* Flotan suave en reposo. Cada uno con su tiempo (--i) para que no se muevan en coro */
+    animation: flotar calc(5s + var(--i) * 0.45s) ease-in-out calc(var(--i) * -0.7s) infinite alternate;
+}
+/* Los de "lejos": más claros y un poco borrosos, como fuera de foco */
+.grano-flota.lejos { opacity: 0.4; filter: blur(1.2px); }
+
+@keyframes flotar {
+    from { transform: translateY(-6px) rotate(-6deg); }
+    to { transform: translateY(6px) rotate(6deg); }
+}
+
+/* Computador: hay espacio libre a los lados del contenido. Los granos se corren hacia adentro
+   (en celular se asoman desde afuera de la pantalla y aquí quedarían ocultos) */
+@media (min-width: 900px) {
+    .grano-flota.izq { left: calc((var(--x) + 7) * 1%); }
+    .grano-flota.der { left: calc((var(--x) - 3) * 1%); }
+}
+
+/* Menos movimiento: la frase del día queda quieta (en varias líneas si hace falta) y los granos también.
+   La entrada y el scroll de los granos ya los apaga gsap.matchMedia en js/granos.js */
+@media (prefers-reduced-motion: reduce) {
+    .marquesina-dia .marquesina-grupo li { white-space: normal; justify-content: center; flex-wrap: wrap; text-align: center; }
+    .marquesina-dia .marquesina-grupo li[aria-hidden="true"] { display: none; }
+    .grano-flota svg { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pie-iguana-parpado { animation: none; }
+}

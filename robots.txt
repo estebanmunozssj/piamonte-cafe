@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# El panel del barista y las herramientas internas no sirven en Google
+Disallow: /panel.html
+Disallow: /fidelizacion/
+
+Sitemap: https://piamonte.online/sitemap.xml

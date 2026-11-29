@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- SEGURIDAD (CSP): sitios desde donde la página puede cargar cosas; lo demás se bloquea.
+         OJO: el script que agrega la clase "js" está permitido por su huella sha256. Si cambias su texto, recalcula la huella.
+         Si se agrega algo de otro sitio (ej. la plataforma de tarjetas), hay que sumarlo aquí. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Menú | Piamonte Café</title>
+    <meta name="description" content="Menú de Piamonte Café en Yotoco: cafés de nuestra finca, bebidas frías, cócteles, comida y repostería, con precios.">
+    <meta name="theme-color" content="#f6efe4">
+
+    <!-- Al compartir el enlace (WhatsApp, Facebook...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Piamonte Café">
+    <meta property="og:title" content="Menú | Piamonte Café">
+    <meta property="og:description" content="Café de nuestra finca en Dopo, Yotoco. Mira el menú y ven a vivir la experiencia.">
+    <meta property="og:locale" content="es_CO">
+    <!-- Direcciones completas (con https://). Si Piamonte compra su dominio, cámbialas aquí -->
+    <meta property="og:url" content="https://piamonte.online/menu.html">
+    <meta property="og:image" content="https://piamonte.online/img/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo de Piamonte Café con la frase De la finca, directo a tu mesa, entre la foto de un capuchino y la fachada del local en Yotoco">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://piamonte.online/menu.html">
+
+    <!-- Ícono de la pestaña (grano de café) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%233b2418'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='10' transform='rotate(30 16 16)' fill='%23f5ede1'/%3E%3Cpath d='M12.5 8.5c5 4 1 11 7 15' stroke='%233b2418' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;700&family=Dancing+Script:wght@700&display=swap">
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- Marca que hay JavaScript, para esconder el logo hasta que empiece su animación -->
+    <script>document.documentElement.classList.add('js');</script>
+
+</head>
+
+<body>
+    <a class="saltar-link" href="#contenido">Saltar al contenido</a>
+
+    <!-- ===== ENCABEZADO FIJO ===== -->
+    <header class="encabezado solido" id="encabezado"> <!-- "solido" desde el inicio: aquí no hay portada oscura -->
+        <a href="index.html" class="logo" aria-label="Piamonte Café, ir al inicio">
+            <span class="logo-nombre">Piamonte</span>
+            <span class="logo-cafe">café</span>
+        </a>
+        <nav aria-label="Principal">
+            <ul class="nav-enlaces">
+                <li><a href="menu.html" aria-current="page">Menú</a></li>
+                <li><a href="index.html#visitanos">Visítanos</a></li>
+                <li><a href="fidelidad.html">Mi tarjeta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenido" class="pagina-menu con-granos"> <!-- con-granos: granos que flotan (js/granos.js) -->
+        <!-- ===== MENSAJE DEL DÍA: uno para la vida, distinto cada día (js/mensaje-del-dia.js) =====
+             Se mueve como la marquesina de avisos; se pausa al pasar el mouse. Sin JavaScript no aparece (hidden) -->
+        <div class="marquesina marquesina-dia" id="mensaje-del-dia" role="region" aria-label="Mensaje del día" hidden>
+            <div class="marquesina-pista"></div>
+        </div>
+
+        <!-- ===== MENÚ (productos y precios: lista MENU en js/main.js) ===== -->
+        <section class="seccion menu" id="menu">
+            <!-- Cabecera con el mismo logo de la portada -->
+            <div class="menu-cabecera">
+                <h1 class="menu-logo">
+                    <span class="solo-lectores">Piamonte café</span>
+                    <!-- Logo original de Piamonte (vector en img/logo-piamonte.svg, una sola copia para las dos páginas).
+                         Cada <use> trae una parte: así se colorean con CSS y se animan por separado -->
+                    <svg viewBox="244 109 1104 774" aria-hidden="true">
+                        <defs>
+                            <!-- Rectángulo que se estira de izquierda a derecha para "escribir" el nombre -->
+                            <clipPath id="escribir"><rect class="logo-pluma" x="244" y="109" width="1104" height="774"/></clipPath>
+                        </defs>
+                        <use class="lo-grano lo-grano-1" href="img/logo-piamonte.svg#grano-1"/>
+                        <use class="lo-grano lo-grano-2" href="img/logo-piamonte.svg#grano-2"/>
+                        <use class="lo-grano lo-grano-3" href="img/logo-piamonte.svg#grano-3"/>
+                        <use class="lo-nombre" href="img/logo-piamonte.svg#nombre" clip-path="url(#escribir)"/>
+                        <use class="lo-cafe" href="img/logo-piamonte.svg#cafe"/>
+                    </svg>
+                </h1>
+                <h2>¿Qué vas a pedir?</h2>
+                <p class="menu-ayuda">Toca un producto para verlo en grande. Con el <span class="menu-ayuda-mas" aria-hidden="true">+</span><span class="solo-lectores">botón más</span> lo guardas en tu lista y, al llegar, se la muestras al barista.</p>
+            </div>
+
+            <div class="categorias" id="categorias" role="group" aria-label="Categorías del menú"></div>
+
+            <!-- Cuadrícula de productos: foto (o dibujo si no hay foto). La arma js/menu.js -->
+            <div class="productos" id="productos"></div>
+
+            <p class="menu-nota">
+                <strong>Adiciones:</strong> esencias $2.000 · licor, vodka o gin $4.000 · Amaretto $4.000 · Baileys $3.000
+            </p>
+
+            <div class="domicilio">
+                <p><strong>¿No puedes venir?</strong> Te lo llevamos. Hacemos domicilios.</p>
+                <a href="#" class="boton js-whatsapp" data-mensaje="Hola Piamonte, quiero hacer un pedido a domicilio" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg>Pide por WhatsApp</a>
+            </div>
+
+            <noscript><p>Para ver el menú, activa JavaScript o escríbenos por WhatsApp.</p></noscript>
+        </section>
+
+        <!-- Ventana de detalle: se abre al tocar un producto. <dialog> ya trae el fondo oscuro,
+             el cierre con Esc y devolver el foco al producto al cerrar -->
+        <dialog class="detalle" id="detalle" aria-labelledby="destacado-nombre">
+            <!-- Todo va dentro de esta caja: así un toque fuera de ella (en el fondo) cierra la ventana -->
+            <div class="detalle-caja">
+                <button type="button" class="detalle-cerrar" id="detalle-cerrar" aria-label="Cerrar">✕</button>
+                <img class="detalle-foto" id="destacado-foto" alt="" width="800" height="800" decoding="async" hidden>
+                <div class="destacado">
+                    <div class="destacado-dibujo" id="destacado-dibujo"></div>
+                    <div class="destacado-texto">
+                        <h3 id="destacado-nombre">Capuchino</h3>
+                        <p class="destacado-precio" id="destacado-precio"></p>
+                        <ul class="destacado-capas" id="destacado-capas"></ul>
+                    </div>
+                </div>
+                <!-- Añade el producto a "Mi lista" (js/lista.js) -->
+                <button type="button" class="boton detalle-agregar" id="detalle-agregar">Añadir a mi lista</button>
+            </div>
+        </dialog>
+
+        <!-- ===== MI LISTA (js/lista.js) =====
+             Barra que aparece abajo cuando el cliente añade algo. Al tocarla abre la lista -->
+        <button type="button" class="lista-barra" id="lista-barra" aria-haspopup="dialog" hidden>
+            <svg class="lista-barra-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z M9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="lista-barra-texto">Mi lista</span>
+            <span class="lista-barra-cantidad" id="lista-barra-cantidad">0</span>
+            <span class="lista-barra-total" id="lista-barra-total"></span>
+        </button>
+
+        <!-- La lista: se edita con − y +. "Mostrar al barista" la pone en letra grande para leerla en la barra -->
+        <dialog class="lista" id="lista" aria-labelledby="lista-titulo">
+            <div class="lista-caja">
+                <button type="button" class="detalle-cerrar lista-cerrar" id="lista-cerrar" aria-label="Cerrar">✕</button>
+                <header class="lista-cabeza">
+                    <p class="lista-marca">Piamonte café</p>
+                    <h3 id="lista-titulo">Mi lista</h3>
+                    <p class="lista-ayuda" id="lista-ayuda">Cuando llegues a la barra, toca «Mostrar al barista».</p>
+                </header>
+
+                <!-- El papelito: los productos y el total -->
+                <div class="lista-papel">
+                    <ul class="lista-filas" id="lista-filas"></ul>
+                    <p class="lista-vacia-texto">Tu lista está vacía. Toca el <strong>+</strong> de lo que se te antoje.</p>
+                    <div class="lista-suma">
+                        <span>Total aproximado</span>
+                        <strong id="lista-total">$0</strong>
+                    </div>
+                    <p class="lista-total-nota" id="lista-total-nota" hidden></p>
+                </div>
+
+                <div class="lista-acciones">
+                    <button type="button" class="boton lista-barista" id="lista-barista">Mostrar al barista</button>
+                    <!-- Para domicilios: abre WhatsApp con la lista ya escrita (el enlace lo arma js/lista.js) -->
+                    <a href="#" class="boton boton-borde lista-whatsapp" id="lista-whatsapp" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg>Pedir a domicilio por WhatsApp</a>
+                    <button type="button" class="lista-seguir" id="lista-seguir">Seguir viendo el menú</button>
+                    <button type="button" class="lista-vaciar" id="lista-vaciar">Vaciar lista</button>
+                </div>
+            </div>
+        </dialog>
+    </main>
+
+    <!-- Pie (el mismo de la portada, con su franja verde) -->
+    <div class="visitanos">
+        <footer class="pie">
+            <!-- 1. Piamonte y sus redes -->
+            <div class="pie-marca">
+                <div>
+                    <p class="pie-nombre">Piamonte · Café de finca · <span id="anio">2026</span></p>
+                    <p>Fotos: Piamonte Café</p>
+                </div>
+                <!-- Redes con íconos (img/iconos.svg). aria-label: el lector de pantalla dice a dónde lleva -->
+                <p class="pie-redes">
+                    <a href="https://www.instagram.com/piamonte.cafe/" target="_blank" rel="noopener" aria-label="Instagram de Piamonte"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#instagram"/></svg></a>
+                    <a href="#" class="js-whatsapp" data-mensaje="Hola Piamonte" target="_blank" rel="noopener" aria-label="WhatsApp de Piamonte"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg></a>
+                </p>
+            </div>
+
+            <!-- Aviso de privacidad (Ley 1581 de 2012) -->
+            <details class="privacidad">
+                <summary>Aviso de privacidad</summary>
+                <p>Esta página no usa cookies ni herramientas de seguimiento. Solo si sacas la tarjeta de sellos guardamos tu nombre y celular, y únicamente para llevar tus sellos (detalles en <a href="fidelidad.html">Mi tarjeta</a>).</p>
+                <p>Si nos escribes por WhatsApp, esa conversación la maneja WhatsApp (Meta) con sus propias reglas de privacidad.</p>
+                <p>Responsable: Piamonte Café, Calle 6 # 3-116, Yotoco, Valle del Cauca. Según la Ley 1581 de 2012 puedes conocer, actualizar o pedir que borremos tus datos escribiéndonos al WhatsApp 316 879 8017.</p>
+            </details>
+
+            <!-- 3. Firma del desarrollador (con la iguana de estebandev.online), panel del barista y volver arriba -->
+            <div class="pie-firma">
+                <a class="pie-autor" href="https://estebandev.online/" target="_blank" rel="noopener">
+                    <span>Hecho por</span>
+                    <!-- Insignia: la iguana de estebandev.online sobre su fondo oscuro, con ojo, ceja y escamas.
+                         Parpadea cada tanto, como en el portafolio -->
+                    <span class="pie-insignia" aria-hidden="true">
+                        <svg class="pie-iguana" viewBox="60 60 280 210" focusable="false">
+                            <path d="M70 150 L112 126 L152 110 L192 102 L214 70 L232 104 L256 78 L268 118 L296 94 L304 134 L330 120 L322 170 L296 214 L240 232 L180 214 L128 192 L78 168 Z" fill="#B4FF00"/>
+                            <path d="M78 168 L128 192 L180 214 L240 232 L296 214 L322 170 L280 190 L200 186 L130 172 Z" fill="#7FB800"/>
+                            <path d="M138 196 L176 208 L152 262 Z" fill="#FF2ED1"/>
+                            <path d="M230 150 L252 162 M252 138 L276 152 M274 172 L296 160" stroke="#7FB800" stroke-width="5" stroke-linecap="round" fill="none"/>
+                            <path d="M134 142 L153 131 L172 142 L153 150 Z" fill="#00F5FF"/>
+                            <rect x="150.5" y="132" width="5" height="17" rx="1.5" fill="#0A0A12"/>
+                            <path class="pie-iguana-parpado" d="M134 142 L153 131 L172 142 L153 150 Z" fill="#B4FF00" stroke="#0A0A12" stroke-width="2.5"/>
+                            <path d="M120 130 L176 114" stroke="#0A0A12" stroke-width="7" stroke-linecap="round" fill="none"/>
+                        </svg>
+                    </span>
+                    <strong>Esteban Muñoz</strong>
+                </a>
+                <!-- Entrada al panel del barista (panel.html). Discreta a propósito: lo protege el PIN -->
+                <a class="pie-equipo" href="panel.html" rel="nofollow">Equipo Piamonte</a>
+                <a class="pie-volver" href="#contenido">Volver arriba</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+            integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+            integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d"
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/main.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/lista.js"></script>
+    <script src="js/scroll.js"></script>
+    <script src="js/mensaje-del-dia.js"></script>
+    <script src="js/granos.js"></script>
+</body>
+</html>
